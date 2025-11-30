@@ -1,20 +1,35 @@
-/* ===============================
-   THEME COLORS + DARK MODE
-   =============================== */
+/* =========================
+   THEME + DARK MODE + COLORS
+   (data-theme on root controls colors)
+   ========================= */
 
-/* Blue / default */
-:root[data-theme="blue"] {
+/* -------------------------
+   Default variables (light)
+   ------------------------- */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #111111;
+  --text-muted: #666666;
+  --primary: #0d6efd;
+  --primary-dark: #0b5ed7;
+  --primary-light: #cfe2ff;
+  --accent: #66b2ff;
+}
+
+/* Blue */
+:root[data-theme="blue"]{
   --primary: #0d6efd;
   --primary-dark: #0b5ed7;
   --primary-light: #cfe2ff;
   --accent: #66b2ff;
   --bg: #f8f9fa;
   --surface: #ffffff;
-  --text: #222;
+  --text: #222222;
 }
 
 /* Green */
-:root[data-theme="green"] {
+:root[data-theme="green"]{
   --primary: #198754;
   --primary-dark: #156a3b;
   --primary-light: #d1e7dd;
@@ -25,7 +40,7 @@
 }
 
 /* Purple */
-:root[data-theme="purple"] {
+:root[data-theme="purple"]{
   --primary: #6f42c1;
   --primary-dark: #59339d;
   --primary-light: #e5dbf8;
@@ -35,334 +50,604 @@
   --text: #221a2b;
 }
 
-/* DARK MODE OVERRIDES — applied when <body class="dark-mode"> */
+/* Red */
+:root[data-theme="red"]{
+  --primary: #ef4444;
+  --primary-dark: #b91c1c;
+  --primary-light: #ffdede;
+  --accent: #ff8b8b;
+  --bg: #fff5f5;
+  --surface: #ffffff;
+  --text: #2b1b1b;
+}
+
+/* Orange */
+:root[data-theme="orange"]{
+  --primary: #fb923c;
+  --primary-dark: #ea580c;
+  --primary-light: #fff0e6;
+  --accent: #ffb86b;
+  --bg: #fff8f2;
+  --surface: #ffffff;
+  --text: #2b1b1b;
+}
+
+/* Yellow */
+:root[data-theme="yellow"]{
+  --primary: #f59e0b;
+  --primary-dark: #b45309;
+  --primary-light: #fff6e6;
+  --accent: #ffd27a;
+  --bg: #fffcf5;
+  --surface: #ffffff;
+  --text: #2b1b1b;
+}
+
+/* Pink */
+:root[data-theme="pink"]{
+  --primary: #f472b6;
+  --primary-dark: #db2777;
+  --primary-light: #fff0f7;
+  --accent: #ffb0df;
+  --bg: #fff8fb;
+  --surface: #ffffff;
+  --text: #2b1b1b;
+}
+
+/* Teal */
+:root[data-theme="teal"]{
+  --primary: #14b8a6;
+  --primary-dark: #0d9488;
+  --primary-light: #e6fffb;
+  --accent: #7ddad2;
+  --bg: #f6fffd;
+  --surface: #ffffff;
+  --text: #1b2b2b;
+}
+
+/* =========================
+   DARK MODE (applies when either html or body gets 'dark-mode')
+   - supports html.dark-mode and body.dark-mode so it matches your JS
+   ========================= */
+
+html.dark-mode, body.dark-mode {
+  --bg: #000000;          /* full black page background */
+  --surface: #121212;     /* card / container surface */
+  --text: #ffffff;        /* readable white text */
+  --text-muted: #bdbdbd;
+  --primary: #0d6efd;     /* keep chosen color */
+  --primary-dark: #0b5ed7;
+  --accent: #66b2ff;
+  color-scheme: dark;
+}
+
+/* Apply full-page background + text color */
+html.dark-mode body,
+body.dark-mode,
+html.dark-mode,
 body.dark-mode {
-  --bg: #121212;
-  --surface: #1d1d1d;
-  --text: #e8e8e8;
-  --primary-light: #2b2b2b;
+  background: var(--bg) !important;
+  color: var(--text) !important;
 }
 
-/* ===============================
-   GENERAL RESET
-   =============================== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
+/* -------------------------
+   Utility classes used by JS to color the navbar
+   ------------------------- */
+.bg-blue{ background-color: var(--primary) !important; }
+.bg-green{ background-color: var(--primary) !important; }
+.bg-purple{ background-color: var(--primary) !important; }
+.bg-red{ background-color: var(--primary) !important; }
+.bg-orange{ background-color: var(--primary) !important; }
+.bg-yellow{ background-color: var(--primary) !important; }
+.bg-pink{ background-color: var(--primary) !important; }
+.bg-teal{ background-color: var(--primary) !important; }
 
-/* Page */
-body {
-  font-family: -apple-system, BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-}
-
-/* Main container */
-main {
-  min-height: calc(100vh - 72px);
-  padding: 2rem 0;
-}
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  background-color: var(--surface);
-  border-radius: 10px;
-  padding: 2rem;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-}
-
-/* DARK MODE container override */
-body.dark-mode .container {
-  background-color: #1d1d1d !important;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
-}
-
-/* Headings */
-h1 { font-size: 2.2rem; margin-bottom: 1rem; text-align:center; color:var(--text); }
-h2 { font-size: 1.8rem; margin:.6rem 0 1rem 0; color:var(--primary); border-bottom:3px solid var(--primary); padding-bottom:.5rem; }
-h3,h4 { color:var(--text); }
-
-/* Form controls */
-.form-control {
-  border-radius: 10px;
-  border: 2px solid var(--primary);
-  padding: .75rem .9rem;
-  background-color: var(--surface);
+/* =========================
+   Base page styles
+   ========================= */
+*{ box-sizing: border-box; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
   color: var(--text);
 }
-body.dark-mode .form-control {
-  background-color: #181818;
-  border-color: #444;
-  color: #eaeaea;
-}
+.container{ max-width:1100px; margin:0 auto; padding:1.25rem; }
+.card{ background: var(--surface); border: 1px solid rgba(0,0,0,0.06); border-radius:8px; color: var(--text); }
+h1,h2,h3{ color: var(--text); }
+
+
+/* form controls */
+.form-control{ border-radius:8px; border:1px solid rgba(0,0,0,0.12); background: var(--surface); color: var(--text); }
+.form-control:focus{ outline:none; box-shadow:0 6px 18px rgba(0,0,0,0.04); border-color: var(--primary); }
 
 /* Buttons */
-.btn-primary {
-  background-color: var(--primary) !important;
-  border-color: var(--primary) !important;
-}
-.btn-primary:hover {
-  background-color: var(--primary-dark) !important;
-  border-color: var(--primary-dark) !important;
-}
-.btn-info {
-  background-color: var(--accent) !important;
-  border-color: var(--accent) !important;
-  color: #fff !important;
-}
-.btn-secondary {
-  background-color: #6c757d !important;
-  border-color: #6c757d !important;
-  color: #fff !important;
-}
-.btn-outline-primary {
-  color: var(--primary) !important;
-  border-color: var(--primary) !important;
-}
+.btn-primary{ background: var(--primary) !important; border-color: var(--primary) !important; color: #fff !important; }
+.btn-primary:hover{ background: var(--primary-dark) !important; }
+.btn-info{ background: var(--accent) !important; border-color: var(--accent) !important; color:#fff !important; }
 
-/* ===============================
-   RESULT + CIPHERTEXT
-   =============================== */
-.ciphertext-box {
-  background-color: var(--primary-light);
-  padding: 1.5rem;
-  border-radius: 10px;
-  margin-bottom: 1.5rem;
-  border-left: 6px solid var(--primary);
-}
-
-body.dark-mode .ciphertext-box {
-  background-color: #2b2b2b;
-  border-left-color: var(--primary);
-}
-
-.ciphertext {
-  font-family: 'Courier New', monospace;
-  font-size: 1.05rem;
-  padding: 1rem;
-  background-color: var(--surface);
-  border-radius: 6px;
-  display: block;
-  border: 1px solid rgba(0,0,0,0.08);
-  color: var(--text);
-
-  /* WRAPPING FIX */
+/* Ciphertext/wrapping fix */
+.result-text, .ciphertext {
+  font-family: "Courier New", monospace;
   white-space: pre-wrap;
-  word-break: break-word;
   overflow-wrap: break-word;
+  word-break: break-word;
 }
 
-/* DARK MODE ciphertext visibility fix */
-body.dark-mode .ciphertext {
-  background-color: #181818;
-  border-color: #333;
-  color: #00ff95; /* neon green for readability */
+/* AES round table */
+.state-table td{ text-align:center; font-weight:700; color:var(--primary); }
+
+/* Password-eye helper */
+.password-field { position: relative; display: flex; align-items: center; }
+.password-field input { width:100%; padding-right:44px; }
+.toggle-password { position: absolute; right:10px; cursor:pointer; font-size:18px; user-select:none; }
+
+/* Tooltip style */
+.tooltip-inner{ background: var(--primary) !important; color: #fff !important; }
+
+/* Dark-mode specific overrides for components (contrast on black bg) */
+html.dark-mode .card,
+body.dark-mode .card {
+  background: var(--surface) !important;
+  border-color: rgba(255,255,255,0.04) !important;
+  color: var(--text) !important;
 }
 
-/* ===============================
-   TABLES
-   =============================== */
-.round-container {
-  background-color: rgba(0,0,0,0.02);
-  padding: 1.2rem;
-  margin-bottom: 1.2rem;
-  border-radius: 8px;
-  border: 1px solid rgba(0,0,0,0.04);
+html.dark-mode .container,
+body.dark-mode .container {
+  background: transparent !important; /* let page be black while containers are dark-gray */
 }
 
-body.dark-mode .round-container {
-  background-color: #1c1c1c;
-  border-color: #333;
+/* Make inputs readable (but keep page black) */
+html.dark-mode .form-control,
+body.dark-mode .form-control,
+html.dark-mode input,
+body.dark-mode input,
+html.dark-mode textarea,
+body.dark-mode textarea {
+  background-color: #1a1a1a !important;
+  color: var(--text) !important;
+  border-color: #333 !important;
 }
 
-.round-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: .75rem;
+/* Placeholders in dark mode */
+html.dark-mode ::placeholder,
+body.dark-mode ::placeholder {
+  color: var(--text-muted) !important;
 }
 
-.state-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: 'Courier New', monospace;
-  font-size: .95rem;
-  background-color: var(--surface);
-  border: 1px solid rgba(0,0,0,0.06);
-}
-.state-table td {
-  padding: .5rem;
-  text-align: center;
-  border: 1px solid rgba(0,0,0,0.06);
-  font-weight: 700;
-  color: var(--primary);
+/* Accordion / alert tweaks */
+.alert.alert-success{ background: var(--primary-light) !important; border-left: 6px solid var(--primary) !important; color: var(--text) !important; border-radius:10px; padding:1.2rem; }
+html.dark-mode .alert.alert-success,
+body.dark-mode .alert.alert-success { background: rgba(255,255,255,0.03) !important; border-left-color: var(--primary) !important; }
+
+/* Responsive */
+@media (max-width:768px){ .container{ padding:1rem } .state-table td{ padding:.4rem; font-size:.85rem } }
+
+
+
+/* Ensure navbar text visible */
+.custom-navbar * {
+    color: white !important;
 }
 
-/* DARK MODE state table */
-body.dark-mode .state-table {
-  background-color: #181818;
-  border-color: #333;
-}
-body.dark-mode .state-table td {
-  background-color: #1f1f1f;
-  border-color: #333;
-  color: #9fdcff; /* bright themed text */
+
+
+/* Hi user greeting always black, never affected by dark mode */
+.nav-user {
+  font-weight: 600;
+  color: #000000 !important;
 }
 
-/* ===============================
-   TOOLTIPS
-   =============================== */
-.tooltip-inner {
-  background-color: var(--primary) !important;
-  color: #fff !important;
+/* small spacing tweaks */
+.nav-user {
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+/* make logout / login buttons stand out */
+.nav-logout {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: inherit;
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* Icon button style in navbar */
+.dark-toggle {
   border-radius: 6px;
   padding: 6px 8px;
+  background: rgba(255,255,255,0.12);
+  border: none;
 }
 
-/* ===============================
-   RESPONSIVE
-   =============================== */
-@media (max-width: 768px) {
-  .container { padding: 1rem; border-radius: 6px; }
-  .round-content { grid-template-columns: 1fr; }
-  .state-table td { padding: .4rem; font-size: .85rem; }
+/* in light mode override so these navbar controls are dark text */
+:root:not(.dark-mode) .nav-logout,
+:root:not(.dark-mode) .nav-user,
+:root:not(.dark-mode) .dark-toggle {
+  color: #111 !important;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(0,0,0,0.06);
 }
 
-/* Fix muted text disappearing in dark mode */
-body.dark-mode .text-muted {
-    color: #7bd88b !important; /* your green accent */
-    opacity: 1 !important;     /* removes Bootstrap faintness */
+/* When dark-mode class present, make navbar controls dark-background/white-text */
+html.dark-mode .nav-logout,
+body.dark-mode .nav-logout,
+html.dark-mode .nav-user,
+body.dark-mode .nav-user,
+html.dark-mode .dark-toggle,
+body.dark-mode .dark-toggle {
+  color: #fff !important;
+  background: rgba(0,0,0,0.25) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
 }
 
-/* Dark Mode — Fix white card form */
-body.dark-mode .card {
-    background-color: #1d1d1d !important;
-    border: 1px solid #333 !important;
-    color: #e8e8e8 !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+/* small inputs default */
+input {
+    width: 250px;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
 }
 
-/* Ensure inner text inside cards inherits correct color */
-body.dark-mode .card * {
-    color: #e8e8e8 !important;
+/* placeholders default */
+input::placeholder {
+    color: rgba(0,0,0,0.45);
+    opacity: 1;
 }
 
-/* Inputs look good already, but let's blend them better */
-body.dark-mode .form-control {
-    background-color: #181818 !important;
-    border-color: #444 !important;
-    color: #eaeaea !important;
+/* basic button fallback */
+button {
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
 }
 
-/* Input-group buttons inside dark card */
-body.dark-mode .input-group-text,
+/* ============================
+   COLOR DOT PICKER
+   ============================ */
+
+.color-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* dot base */
+.color-dots .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    outline: none;
+}
+
+/* Real theme preview colors */
+.color-dots .dot[data-color="blue"]   { background: #0d6efd; }
+.color-dots .dot[data-color="green"]  { background: #198754; }
+.color-dots .dot[data-color="purple"] { background: #6f42c1; }
+.color-dots .dot[data-color="red"]    { background: #ef4444; }
+.color-dots .dot[data-color="orange"] { background: #fb923c; }
+.color-dots .dot[data-color="yellow"] { background: #f59e0b; }
+.color-dots .dot[data-color="pink"]   { background: #f472b6; }
+.color-dots .dot[data-color="teal"]   { background: #14b8a6; }
+
+/* Active ring - light mode */
+.color-dots .dot.active {
+    border-color: white;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.20);
+    transform: scale(1.12);
+}
+
+/* Dark mode: invert ring for contrast */
+html.dark-mode .color-dots .dot.active,
+body.dark-mode .color-dots .dot.active {
+    border-color: black;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.12);
+    transform: scale(1.12);
+}
+
+/* Hover enlarge effect */
+.color-dots .dot:hover,
+.color-dots .dot:focus {
+    transform: scale(1.15);
+    outline: none;
+}
+
+/* Accessibility focus ring */
+.color-dots .dot:focus-visible {
+    box-shadow: 0 0 0 3px rgba(66,153,225,0.35);
+}
+
+/* ============================
+   FIXES: selects & color pickers
+   ============================ */
+
+
+
+#colorSelector option {
+    color: black !important;
+    background: white !important;
+}
+
+
+
+html.dark-mode #colorSelector option,
+body.dark-mode #colorSelector option {
+    background: #1a1a1a !important;
+    color: white !important;
+}
+
+/* ============================
+   NAVBAR: ensure full-black in dark mode
+   ============================ */
+
+
+
+
+/* End of stylesheet */
+/* ===== REAL DARK MODE ===== */
+html.dark-mode body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Make ALL text white in dark mode */
+html.dark-mode, 
+html.dark-mode * {
+  color: #ffffff !important;
+}
+
+/* Inputs stay the same background, but text becomes readable */
+html.dark-mode input,
+html.dark-mode select,
+html.dark-mode textarea {
+  background-color: #ffffff !important; /* keep original */
+  color: #000000 !important; /* readable black text */
+}
+
+
+function toggleDarkMode() {
+  document.documentElement.classList.toggle("dark-mode");
+  localStorage.setItem(
+      "darkMode",
+      document.documentElement.classList.contains("dark-mode")
+  );
+}
+/* ====== STRONG DARK-MODE OVERRIDES ======
+   Paste this at the VERY BOTTOM of style.css
+   This targets both html.dark-mode and body.dark-mode,
+   and uses specific selectors + !important to avoid being overridden.
+   It:
+    - makes the page background black
+    - turns page text white (headings, p, labels, links, etc.)
+    - keeps navbar and navbar children in their original theme color
+    - keeps form controls (inputs, selects, textareas) with white background and black text
+   ======================================= */
+
+/* 1) Global background + base text color */
+html.dark-mode,
+body.dark-mode {
+  --override-bg: #000000 !important;
+  --override-text: #ffffff !important;
+}
+
+html.dark-mode,
+body.dark-mode {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  color-scheme: dark !important;
+}
+
+/* 2) Ensure common content elements are white (readable on black) */
+/* We explicitly list common elements to avoid affecting form controls & navbar */
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode h5,
+html.dark-mode h6,
+html.dark-mode p,
+html.dark-mode li,
+html.dark-mode label,
+html.dark-mode strong,
+html.dark-mode em,
+html.dark-mode span,
+html.dark-mode a,
+html.dark-mode td,
+html.dark-mode th,
+html.dark-mode small {
+  color: #ffffff !important;
+}
+
+/* Also support body.dark-mode */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode p,
+body.dark-mode li,
+body.dark-mode label,
+body.dark-mode strong,
+body.dark-mode em,
+body.dark-mode span,
+body.dark-mode a,
+body.dark-mode td,
+body.dark-mode th,
+body.dark-mode small {
+  color: #ffffff !important;
+}
+
+/* 3) KEEP NAVBAR unchanged (use theme color) */
+/* Force navbar to use your primary color and light text — do NOT darken navbar */
+
+
+/* 4) KEEP FORM CONTROLS LIGHT so user input stays readable */
+/* We target Bootstrap .form-control and native inputs explicitly and force white bg + black text */
+html.dark-mode input,
+html.dark-mode textarea,
+html.dark-mode select,
+html.dark-mode .form-control,
+html.dark-mode .form-select,
+html.dark-mode .input-group > .form-control {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #dcdcdc !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select,
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode .input-group > .form-control {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #dcdcdc !important;
+}
+
+/* Make sure placeholders are visible (gray) in the light inputs */
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder,
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #777777 !important;
+  opacity: 1 !important;
+}
+
+/* 5) Buttons: keep their normal appearance (do not invert) */
+html.dark-mode button,
+html.dark-mode .btn,
+body.dark-mode button,
 body.dark-mode .btn {
-    background-color: #2b2b2b !important;
-    color: #e8e8e8 !important;
-    border-color: #3a3a3a !important;
+  color: inherit !important;
+  background-image: none !important;
+  filter: none !important;
 }
 
-/* ============================
-   DARK MODE – ACCORDION FIX
-   ============================ */
-
-/* Whole accordion item */
-body.dark-mode .accordion-item {
-    background-color: #1d1d1d !important;
-    border: 1px solid #333 !important;
+/* 6) Cards/containers: dark surface but distinct from full-black background */
+/* keeps cards slightly lighter than background so content boxes are visible */
+html.dark-mode .card,
+body.dark-mode .card,
+html.dark-mode .container,
+body.dark-mode .container {
+  background-color: #121212 !important; /* dark-gray surface */
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.04) !important;
 }
 
-/* Header strip (Block 0 — Input …) */
-body.dark-mode .accordion-button {
-    background-color: #1d1d1d !important;
-    color: #e8e8e8 !important;
-    border-bottom: 1px solid #337ab7; /* your blue accent line */
+/* 7) Misc: tables, alerts, accordion text */
+html.dark-mode .table,
+body.dark-mode .table,
+html.dark-mode .accordion,
+body.dark-mode .accordion,
+html.dark-mode .alert,
+body.dark-mode .alert {
+  color: #ffffff !important;
 }
 
-/* When the accordion is open (Bootstrap adds .not(.collapsed)) */
-body.dark-mode .accordion-button:not(.collapsed) {
-    background-color: #202020 !important;
-    color: #e8e8e8 !important;
+
+
+/* 9) Helpful debugging (remove when satisfied) */
+/* Uncomment to show an outline during testing so you can see what's being targeted */
+/*
+html.dark-mode .custom-navbar { outline: 2px dashed lime !important; }
+html.dark-mode input { outline: 2px dashed cyan !important; }
+html.dark-mode p { outline: 2px dashed magenta !important; }
+*/
+:root[data-theme="blue"] {
+  --primary: #0d6efd;
+  --bg: #f8f9fa;
+  --text: #000;
+}
+
+:root[data-theme="dark"] {
+  --bg: #000;
+  --text: #fff;
+}
+
+/* your other css… */
+
+
+
+/* NAVBAR FIX — stays the same in light and dark mode */
+nav, .navbar, header {
+  background-color: #ffffff !important;   /* or whatever color you want */
+  color: #000000 !important;
+}
+
+/* Optional: links inside navbar */
+nav a, .navbar a, header a {
+  color: #000000 !important;
+}
+
+
+/* Ensure Hi message always black even in dark mode */
+html.dark-mode .nav-user,
+body.dark-mode .nav-user {
+    color: #000000 !important;
+}
+/* Navbar always uses theme color, never changed by dark mode */
+#mainNavbar,
+.custom-navbar {
+    background-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+#mainNavbar a,
+#mainNavbar .btn,
+#mainNavbar .nav-logout,
+#mainNavbar .dark-toggle {
+    color: #ffffff !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Hi message always black, never affected by dark mode */
+.nav-user {
+    color: #000000 !important;
+}
+/* Hi message always black, no box, no background */
+.nav-user {
+  color: #000000 !important;
+  background: transparent !important;  /* remove any background */
+  border: none !important;             /* remove border */
+  box-shadow: none !important;         /* remove any shadow */
+  padding: 0 !important;               /* remove extra padding */
+  margin: 0 !important;                /* remove extra margin */
+}
+/* =========================
+   Hi message always black, no box, all modes
+   ========================= */
+   .nav-user {
+    color: #000000 !important;       /* always black */
+    background: transparent !important;  /* remove any background */
+    border: none !important;             /* remove any border */
+    box-shadow: none !important;         /* remove shadow */
+    padding: 0 !important;               /* remove padding */
+    margin: 0 !important;                /* remove margin */
+}
+
+/* Ensure dark mode does NOT override Hi message */
+html.dark-mode .nav-user,
+body.dark-mode .nav-user {
+    color: #000000 !important;       /* keep black text */
+    background: transparent !important;
+    border: none !important;
     box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
 }
 
-/* The body area of each accordion panel */
-body.dark-mode .accordion-body {
-    background-color: #181818 !important;
-    color: #e8e8e8 !important;
-}
-
-/* Inner boxes (the rounded "Round 0" panels that had white bg) */
-body.dark-mode .accordion-body .border {
-    background-color: #1d1d1d !important;
-    border-color: #333 !important;
-}
-
-/* ============================
-   DARK MODE — RESULT ALERT FIX
-   ============================ */
-
-body.dark-mode .alert-success {
-    background-color: #1d1d1d !important;  /* dark grey */
-    border-color: #333 !important;          /* subtle border */
-    color: #e8e8e8 !important;              /* readable text */
-}
-
-/* The ciphertext box INSIDE the alert also needs styling */
-body.dark-mode .alert-success .ciphertext {
-    background-color: #181818 !important;
-    border-color: #333 !important;
-    color: #00ff95 !important; /* bright green like your ciphertext */
-}
-
-/* "Recovered Plaintext (UTF-8)" heading inside alert */
-body.dark-mode .alert-success strong {
-    color: #e8e8e8 !important;
-}
-
-/* Copy button inside alert */
-body.dark-mode .alert-success .btn {
-    background-color: #2b2b2b !important;
-    border-color: #444 !important;
-    color: #e8e8e8 !important;
-}
-
-/* ============================================
-   THEME-AWARE RESULT BOX (light mode)
-   ============================================ */
-.alert.alert-success {
-    background-color: var(--primary-light) !important;
-    border-left: 6px solid var(--primary) !important;
-    color: var(--text) !important;
-    border-radius: 10px !important;
-    padding: 1.5rem !important;
-}
-
-/* Fix inner ciphertext box contrast */
-.alert.alert-success .ciphertext {
-    background-color: var(--surface) !important;
-    border: 1px solid rgba(0,0,0,0.1) !important;
-    color: var(--text) !important;
-}
-
-/* ============================================
-   DARK MODE — THEME-AWARE RESULT BOX
-   ============================================ */
-body.dark-mode .alert.alert-success {
-    background-color: #1a1a1a !important; /* dark surface */
-    border-left: 6px solid var(--primary) !important;
-    color: #e8e8e8 !important;
-}
-
-body.dark-mode .alert.alert-success .ciphertext {
-    background-color: #121212 !important;
-    border-color: #333 !important;
-    color: #00ff95 !important; /* neon for visibility */
-}
-
-
-/* END */

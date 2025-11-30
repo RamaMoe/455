@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width:720px;">
+  <h2>Create account</h2>
+  <p class="text-muted">Password must be at least 10 chars, include upper/lower/digit/special.</p>
+
+  {% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <form method="POST" id="registerForm" novalidate>
+
+    <!-- USERNAME -->
+    <div class="mb-3">
+      <label class="fw-bold">Username or email</label>
+      <input
+        id="username"
+        name="username"
+        class="form-control"
+        placeholder="Enter username or email"
+        onfocus="this.placeholder=''"
+        onblur="if(this.value==='') this.placeholder='Enter username or email'"
+        required>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="mb-3 position-relative">
+      <label class="fw-bold">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        class="form-control"
+        placeholder="Create a strong password"
+        onfocus="this.placeholder=''"
+        onblur="if(this.value==='') this.placeholder='Create a strong password'"
+        required>
+
+      <span class="toggle-password position-absolute"
+        style="top:38px; right:10px; cursor:pointer;"
+        onclick="togglePass('password', this)">👁️</span>
+    </div>
+
+    <!-- CONFIRM PASSWORD -->
+    <div class="mb-3 position-relative">
+      <label class="fw-bold">Confirm Password</label>
+      <input
+        id="password2"
+        name="password2"
+        type="password"
+        class="form-control"
+        placeholder="Confirm password"
+        onfocus="this.placeholder=''"
+        onblur="if(this.value==='') this.placeholder='Confirm password'"
+        required>
+
+      <span class="toggle-password position-absolute"
+        style="top:38px; right:10px; cursor:pointer;"
+        onclick="togglePass('password2', this)">👁️</span>
+    </div>
+
+    <div id="pwHelp" class="mb-3 text-muted small">
+      <ul>
+        <li>At least 10 characters</li>
+        <li>Uppercase and lowercase letters</li>
+        <li>At least one digit</li>
+        <li>At least one special character</li>
+      </ul>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Create account</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('login') }}">Already have an account?</a>
+  </form>
+</div>
+
+<script>
+// show/hide password
+function togglePass(id, icon) {
+  let el = document.getElementById(id);
+  if (el.type === "password") {
+      el.type = "text";
+      icon.textContent = "🙈";
+  } else {
+      el.type = "password";
+      icon.textContent = "👁️";
+  }
+}
+
+// SAME VALIDATION YOU ALREADY HAD
+document.getElementById('registerForm').addEventListener('submit', function(e){
+  const pw = document.getElementById('password').value;
+  const pw2 = document.getElementById('password2').value;
+
+  const minLen = 10;
+  const upper = /[A-Z]/;
+  const lower = /[a-z]/;
+  const digit = /[0-9]/;
+  const special = /[!@#$%^&*()\-_=+\[\]{};:,.<>\/?\\|`~]/;
+
+  let msg = null;
+  if (pw.length < minLen) msg = `Password must be at least ${minLen} characters.`;
+  else if (!upper.test(pw)) msg = "Password must include an uppercase letter.";
+  else if (!lower.test(pw)) msg = "Password must include a lowercase letter.";
+  else if (!digit.test(pw)) msg = "Password must include a digit.";
+  else if (!special.test(pw)) msg = "Password must include a special character.";
+  else if (pw !== pw2) msg = "Passwords do not match.";
+
+  if (msg) {
+    e.preventDefault();
+
+    const existing = document.querySelector('.register-error');
+    if (existing) existing.remove();
+
+    const alertBox = document.createElement('div');
+    alertBox.className = 'alert alert-danger register-error';
+    alertBox.textContent = msg;
+
+    this.prepend(alertBox);
+  }
+});
+</script>
+{% endblock %}

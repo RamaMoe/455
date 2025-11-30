@@ -9,6 +9,7 @@
 <div class="alert alert-danger"><strong>Error:</strong> {{ error }}</div>
 {% endif %}
 
+
 <form method="POST" class="card shadow p-4 mb-4">
 
     <!-- Operation -->
@@ -29,7 +30,7 @@
         <input type="text" class="form-control" name="plaintext" value="{{ input_plaintext }}">
     </div>
 
-<!-- Key -->
+    <!-- Key -->
     <div class="mb-3">
         <label class="fw-bold">Key (32 hex chars):</label>
         <div class="input-group">
@@ -90,7 +91,7 @@ function clearForm() {
 <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-start gap-2">
     <div class="flex-grow-1">
         <strong>{{ result.label }}:</strong>
-        <span class="ciphertext">{{ result.output }}</span>
+        <span class="ciphertext result-text">{{ result.output }}</span>
     </div>
 
     <div class="btn-group btn-group-sm">
@@ -104,12 +105,11 @@ function clearForm() {
 </div>
 
 <script>
-// Copy only the final output (ciphertext or recovered plaintext)
 function copyOutput() {
     navigator.clipboard.writeText("{{ result.output }}").catch(()=>{});
 }
 
-// Full AES debug info (blocks, rounds, states, keys) as a JS object
+// prepare debug object for download (blocks & rounds)
 const aesReport = {{ result | tojson }};
 
 function downloadJson() {
@@ -152,7 +152,7 @@ function downloadJson() {
                 <div class="border rounded p-3 mb-3">
                     <div class="d-flex align-items-center mb-2">
                         <strong class="me-2">Round {{ round_data.round_num }}</strong>
-                        <span class="text-info" data-bs-toggle="tooltip"
+                        <span class="text-info ms-2" data-bs-toggle="tooltip"
                               title="AES round: SubBytes → ShiftRows → MixColumns → AddRoundKey">
                             <i class="fa-solid fa-circle-info"></i>
                         </span>

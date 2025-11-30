@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Create Account</h2>
+
+<div class="card p-4 shadow">
+
+    <form method="POST" action="/create_account">
+
+        <div class="mb-3">
+            <label class="fw-bold">Username</label>
+            <input 
+                type="text" 
+                name="username" 
+                class="form-control"
+                placeholder="Enter username"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="fw-bold">Password</label>
+            <input 
+                type="password" 
+                name="password" 
+                class="form-control"
+                placeholder="Enter password"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="fw-bold">Confirm Password</label>
+            <input 
+                type="password" 
+                name="confirm_password" 
+                class="form-control"
+                placeholder="Confirm password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create Account</button>
+
+    </form>
+
+</div>
+
+{% endblock %}
